@@ -27,4 +27,5 @@ Para la creación del proyecto se utilizó uv.
 
 Usar uv run pytest para ejecutar los tests.
 
-Se realizó una versión de este proyecto, la cual puede encontrarse aquí: "" usando un LLM.
+Se realizó una versión de este proyecto usando un LLM, la cual puede encontrarse aquí:
+https://github.com/dcequea97/stock-test-llm
