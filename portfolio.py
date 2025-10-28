@@ -5,29 +5,14 @@ from stock import Stock
 # - Manages a collection of `Stock` instances.
 class Portfolio:
     def __init__(self, target_allocations: Dict[str, float] = None):
-        # evitar el uso de un dict mutable como valor por defecto
         self.stocks: List[Stock] = []
         self.target_allocations: Dict[str, float] = target_allocations or {}
-        
-    # To add a single stock to the portfolio
-    # TODO It should avoid adding duplicates stocks based on their symbol
-    def add_stock(self, stock):
-        self.stocks.append(stock)
-        
-    # To add multiple stocks to the portfolio
-    # TODO It should avoid adding duplicates stocks based on their symbol
-    def add_stock_list(self, stock_list: List[Stock]):
-        self.stocks.extend(stock_list)
-
-    # To get the list of stocks in the portfolio
-    def get_stocks(self):
-        return self.stocks
     
     # Calculate the total holding value of the portfolio
     def total_holding(self) -> float:
         """
-        Calcula el valor total del portafolio sumando
-        precio actual * cantidad de cada acción.
+        Calculate the total holding value of the portfolio
+        
         """
         return sum(stock.current_price() * stock.quantity for stock in self.stocks)
     
@@ -36,11 +21,10 @@ class Portfolio:
         """
         Rebalance the portfolio based on target allocations.
         """
-        
         total_holdding = self.total_holding()
         if total_holdding <= 0:
             print("Portfolio is empty, cannot rebalance.")
-            return []
+            return
 
         for stock in self.stocks:
             symbol = stock.symbol
